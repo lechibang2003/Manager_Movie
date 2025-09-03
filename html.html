@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Editor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* CSS styles here */
+        
+        .video-container {
+            position: relative;
+            width: 50%;
+        }
+        
+        video {
+            width: 100%;
+        }
+        
+        .control-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: absolute;
+            z-index: 1;
+            font-size: 24px;
+            color: white;
+        }
+        
+        #playPauseBtn {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        #muteUnmuteBtn {
+            top: 90%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .scrubber-container {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: rgba(194, 192, 192, 0.5);
+            border-radius: 2px;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .scrubber-container:hover {
+            transform: scaleY(1.6);
+            transition: 0.3s ease-out;
+            background-color: rgba(237, 237, 237, 0.5);
+            cursor: pointer;
+        }
+        
+        .scrubber-progress {
+            position: absolute;
+            height: 100%;
+            background-color: rgb(39, 10, 255);
+            transition: width 0.5s ease-in-out;
+        }
+        
+        #rewindIcon {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 16px;
+            color: white;
+            display: none;
+        }
+        
+        #forwardIcon {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 16px;
+            color: white;
+            display: none;
+        }
+        
+        .seek-btn {
+            position: absolute;
+            bottom: 100px;
+            font-size: 16px;
+            color: white;
+            z-index: 1;
+        }
+        
+        #seekForwardBtn {
+            left: calc(50% + 40px);
+        }
+        
+        #seekBackwardBtn {
+            left: calc(50% - 80px);
+        }
+        
+        #fullscreenBtn {
+            position: absolute;
+            bottom: 100px;
+            right: 10px;
+            font-size: 16px;
+            color: white;
+            z-index: 1;
+        }
+        
+        #timeDisplay {
+            position: absolute;
+            bottom: 100px;
+            left: 10px;
+            color: white;
+            font-size: 14px;
+            z-index: 1;
+        }
+        
+        .all-chucnang-video {
+            transition: 0.6s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="video-container">
+        <video id="myVideo" class="video-banner-qc">
+            <source src="/assets/images/phim_yourname.mp4" type="video/mp4">
+        </video>
+        <div class="all-chucnang-video">
+            <button id="playPauseBtn" class="control-btn"><i class="fas fa-play"></i></button>
+            <button id="muteUnmuteBtn" class="control-btn"><i class="fas fa-volume-up"></i></button>
+            <div class="scrubber-container" id="scrubberContainer">
+                <div class="scrubber-progress" id="scrubberProgress"></div>
+            </div>
+            <i id="rewindIcon" class="fas fa-backward"></i>
+            <i id="forwardIcon" class="fas fa-forward"></i>
+            <button id="seekBackwardBtn" class="control-btn seek-btn"><<</button>
+            <button id="seekForwardBtn" class="control-btn seek-btn">>></button>
+            <button id="fullscreenBtn" class="control-btn">Fullscreen</button>
+            <div id="timeDisplay"></div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript code here
+        var video = document.getElementById("myVideo");
+        var playPauseBtn = document.getElementById("playPauseBtn");
+        var muteUnmuteBtn = document.getElementById("muteUnmuteBtn");
+        var scrubberContainer = document.getElementById("scrubberContainer");
+        var scrubberProgress = document.getElementById("scrubberProgress");
+        var rewindIcon = document.getElementById("rewindIcon");
+        var forwardIcon = document.getElementById("forwardIcon");
+        var seekForwardBtn = document.getElementById("seekForwardBtn");
+        var seekBackwardBtn = document.getElementById("seekBackwardBtn");
+        var fullscreenBtn = document.getElementById("fullscreenBtn");
+        var timeDisplay = document.getElementById("timeDisplay");
+        var scrubberTimeout; // Biến để lưu trữ timeout
+        var mousemoveTimeout; // Biến để lưu trữ timeout cho sự kiện mousemove
+        var controlsVisible = false; // Biến để theo dõi trạng thái của các chức năng điều khiển
+
+        // Wait for video metadata to load before updating time display
+        video.addEventListener("loadedmetadata", function() {
+            updateTimeDisplay();
+        });
+
+        playPauseBtn.addEventListener("click", function() {
+            togglePlayPause();
+        });
+
+        muteUnmuteBtn.addEventListener("click", function() {
+            toggleMuteUnmute();
+        });
+
+        scrubberContainer.addEventListener("mouseover", function() {
+            showControls();
+        });
+
+        scrubberContainer.addEventListener("mouseout", function() {
+            hideControls();
+        });
+
+        video.addEventListener("mouseover", function() {
+            if (!controlsVisible) {
+                showControls();
+            }
+        });
+
+        video.addEventListener("mouseout", function() {
+            hideControls();
+        });
+
+        video.addEventListener("mousemove", function() {
+            if (!controlsVisible) {
+                showControls();
+            }
+            clearTimeout(mousemoveTimeout);
+            mousemoveTimeout = setTimeout(function() {
+                hideControls();
+            }, 1000);
+        });
+
+        scrubberContainer.addEventListener("click", function(event) {
+            var scrubberRect = scrubberContainer.getBoundingClientRect();
+            var offsetX = event.clientX - scrubberRect.left;
+            var scrubberWidth = scrubberRect.width;
+            var scrubTime = (offsetX / scrubberWidth) * video.duration;
+            video.currentTime = scrubTime;
+        });
+
+        video.addEventListener("timeupdate", function() {
+            var value = (video.currentTime / video.duration) * 100;
+            scrubberProgress.style.width = value + "%";
+
+            // Update time display
+            updateTimeDisplay();
+        });
+
+        // Toggle play/pause function
+        function togglePlayPause() {
+            if (video.paused) {
+                video.play();
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                video.pause();
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        }
+
+        // Toggle mute/unmute function
+        function toggleMuteUnmute() {
+            if (video.muted) {
+                video.muted = false;
+                muteUnmuteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            } else {
+                video.muted = true;
+                muteUnmuteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            }
+        }
+
+        // Keyboard controls
+        document.addEventListener("keydown", function(event) {
+            switch (event.key) {
+                case " ": // Space key for play/pause
+                    event.preventDefault();
+                    togglePlayPause();
+                    break;
+                case "m": // M key for mute/unmute
+                    event.preventDefault();
+                    toggleMuteUnmute();
+                    break;
+                case "ArrowLeft": // Left arrow key for rewind
+                    event.preventDefault();
+                    video.currentTime -= 5; // Rewind 5 seconds
+                    showRewindIcon();
+                    break;
+                case "ArrowRight": // Right arrow key for fast forward
+                    event.preventDefault();
+                    video.currentTime += 5; // Fast forward 5 seconds
+                    showForwardIcon();
+                    break;
+            }
+        });
+
+        // Show rewind icon
+        function showRewindIcon() {
+            rewindIcon.style.display = "inline";
+            setTimeout(function() {
+                rewindIcon.style.display = "none";
+            }, 1000); // Hide icon after 1 second
+        }
+
+        // Show forward icon
+        function showForwardIcon() {
+            forwardIcon.style.display = "inline";
+            setTimeout(function() {
+                forwardIcon.style.display = "none";
+            }, 1000); // Hide icon after 1 second
+        }
+
+        // Seek backward function
+        seekBackwardBtn.addEventListener("click", function() {
+            video.currentTime -= 5; // Go back 5 seconds
+        });
+
+        // Seek forward function
+        seekForwardBtn.addEventListener("click", function() {
+            video.currentTime += 5; // Go forward 5 seconds
+        });
+
+        // Biến để theo dõi trạng thái của video (đang ở chế độ phóng to hay không)
+        var isFullscreen = false;
+
+        // Sự kiện double click vào video
+        video.addEventListener("dblclick", function() {
+            toggleFullscreen();
+        });
+
+        // Fullscreen function
+        fullscreenBtn.addEventListener("click", function() {
+            toggleFullscreen();
+        });
+
+        // Toggle fullscreen function
+        function toggleFullscreen() {
+            if (!isFullscreen) { // Nếu không phải ở chế độ phóng to
+                enterFullscreen();
+            } else { // Nếu đang ở chế độ phóng to
+                exitFullscreen();
+            }
+        }
+
+        // Function to enter fullscreen mode
+        function enterFullscreen() {
+            var videoContainer = document.querySelector('.video-container');
+            if (videoContainer.requestFullscreen) {
+                videoContainer.requestFullscreen();
+            } else if (videoContainer.webkitRequestFullscreen) {
+                videoContainer.webkitRequestFullscreen();
+            } else if (videoContainer.mozRequestFullScreen) {
+                videoContainer.mozRequestFullScreen();
+            } else if (videoContainer.msRequestFullscreen) {
+                videoContainer.msRequestFullscreen();
+            }
+
+            // Đặt biến trạng thái phóng to là true
+            isFullscreen = true;
+        }
+
+        // Function to exit fullscreen mode
+        function exitFullscreen() {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            } else if (document.mozCancelFullScreen) {
+                document.mozCancelFullScreen();
+            } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
+            }
+
+            // Đặt biến trạng thái phóng to là false
+            isFullscreen = false;
+        }
+
+        // Function to update time display
+        function updateTimeDisplay() {
+            var currentSeconds = Math.floor(video.currentTime % 60);
+            var currentMinutes = Math.floor(video.currentTime / 60);
+            var durationSeconds = Math.floor(video.duration % 60);
+            var durationMinutes = Math.floor(video.duration / 60);
+
+            // Add leading zeros if needed
+            currentSeconds = (currentSeconds < 10) ? "0" + currentSeconds : currentSeconds;
+            currentMinutes = (currentMinutes < 10) ? "0" + currentMinutes : currentMinutes;
+            durationSeconds = (durationSeconds < 10) ? "0" + durationSeconds : durationSeconds;
+            durationMinutes = (durationMinutes < 10) ? "0" + durationMinutes : durationMinutes;
+
+            // Update time display
+            timeDisplay.textContent = currentMinutes + ":" + currentSeconds + " / " + durationMinutes + ":" + durationSeconds;
+        }
+
+        // Function to show controls
+        function showControls() {
+            clearTimeout(scrubberTimeout); // Xóa timeout hiện tại
+            playPauseBtn.style.opacity = 1;
+            muteUnmuteBtn.style.opacity = 1;
+            scrubberContainer.style.opacity = 1;
+            seekForwardBtn.style.opacity = 1;
+            seekBackwardBtn.style.opacity = 1;
+            fullscreenBtn.style.opacity = 1;
+            timeDisplay.style.opacity = 1;
+            controlsVisible = true;
+        }
+
+        // Function to hide controls
+        function hideControls() {
+            if (!video.paused) {
+                scrubberTimeout = setTimeout(function() {
+                    playPauseBtn.style.opacity = 0;
+                    muteUnmuteBtn.style.opacity = 0;
+                    scrubberContainer.style.opacity = 0;
+                    seekForwardBtn.style.opacity = 0;
+                    seekBackwardBtn.style.opacity = 0;
+                    fullscreenBtn.style.opacity = 0;
+                    timeDisplay.style.opacity = 0;
+                    controlsVisible = false;
+                }, 2000);
+            }
+        }
+
+        // Toggle play/pause button when video ends
+        video.addEventListener("ended", function() {
+            playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+        });
+    </script>
+</body>
+
+</html>

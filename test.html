@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Slider</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .slider-container {
+            width: 100%;
+            overflow: auto;
+        }
+        
+        .slider {
+            display: flex;
+            transition: transform 0.3s ease-in-out;
+            position: relative;
+        }
+        
+        .slider-item {
+            min-width: calc(100% / 7);
+            padding: 0.5rem;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="container mx-auto mt-10 slider-container">
+        <div id="slider" class="slider">
+            <!-- Add 20 sample products -->
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 1" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 1</h2>
+                    <p class="mt-2 text-gray-600">Description for product 1.</p>
+                </div>
+            </div>
+            <!-- Repeat similar blocks for more products -->
+            <!-- ... -->
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+            <div class="slider-item">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <img src="https://via.placeholder.com/150" alt="Product 20" class="w-full h-32 object-cover">
+                    <h2 class="mt-4 text-sm font-bold">Product 20</h2>
+                    <p class="mt-2 text-gray-600">Description for product 20.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Previous Button -->
+        <button id="prev" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white px-4 py-2 rounded-full">Previous</button>
+        <!-- Next Button -->
+        <button id="next" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white px-4 py-2 rounded-full">Next</button>
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.slider-item');
+        const totalSlides = slides.length;
+        const itemsPerSlide = 7;
+        const itemsToScroll = 5;
+
+        const prevButton = document.getElementById('prev');
+        const nextButton = document.getElementById('next');
+
+        function updateButtons() {
+            // Hide prev button if at the beginning
+            if (currentIndex === 0) {
+                prevButton.style.display = 'none';
+            } else {
+                prevButton.style.display = 'block';
+            }
+
+            // Hide next button if at the end
+            if (currentIndex >= totalSlides - itemsPerSlide) {
+                nextButton.style.display = 'none';
+            } else {
+                nextButton.style.display = 'block';
+            }
+
+            // Hide both buttons if total items are less than or equal to items per slide
+            if (totalSlides <= itemsPerSlide) {
+                prevButton.style.display = 'none';
+                nextButton.style.display = 'none';
+            }
+        }
+
+        document.getElementById('next').addEventListener('click', () => {
+            if (currentIndex < totalSlides - itemsPerSlide) {
+                currentIndex += itemsToScroll;
+                if (currentIndex > totalSlides - itemsPerSlide) {
+                    currentIndex = totalSlides - itemsPerSlide;
+                }
+            }
+            updateSlider();
+            updateButtons();
+        });
+
+        document.getElementById('prev').addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex -= itemsToScroll;
+                if (currentIndex < 0) {
+                    currentIndex = 0;
+                }
+            }
+            updateSlider();
+            updateButtons();
+        });
+
+        function updateSlider() {
+            const slider = document.getElementById('slider');
+            const slideWidth = document.querySelector('.slider-item').clientWidth;
+            slider.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+        }
+
+        // Initial setup
+        updateButtons();
+    </script>
+</body>
+
+</html>

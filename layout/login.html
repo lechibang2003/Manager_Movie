@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập</title>
+
+    <!-- link css -->
+    <link rel="stylesheet" href="/assets/css/main.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@^2.0/dist/tailwind.min.css" rel="stylesheet">
+
+    <link rel="shortcut icon" href="/assets/images/logo_web1.png" type="image/x-icon">
+    <!-- end -->
+
+    <!-- bootstrap icon -->
+    <link rel="stylesheet" href="/assets/bootstrap-icons/bootstrap-icons.css">
+    <!-- end -->
+
+    <!-- font chữ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <!-- end -->
+
+    <!-- script swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <!-- end -->
+</head>
+
+<body class="bg-gray-400">
+    <div class="container">
+        <div class="wrapper relative">
+            <nav class="dark:bg-gray-900 dark:border-gray-700">
+                <div class="nav-child-small flex flex-wrap items-center justify-center mx-auto p-4 w-full absolute">
+                    <a href="#" class="flex items-center justify-start space-x-3 rtl:space-x-reverse">
+                        <img src="/assets/images/logo-icon.png" class="max-h-12" alt="Flowbite Logo" />
+                    </a>
+                    <div class="hidden w-full md:block md:w-auto navbar-dropdown" id="navbar-dropdown">
+                        <ul class="flex flex-col items-center font-medium p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-none md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-none dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
+                            <li>
+                                <a href="#" class="navbar-dropdown-child block w-full py-2 px-3 rounded md:bg-transparent md:text-gray-200 md:p-0 md:dark:text-blue-500 dark:bg-blue-600 md:dark:bg-transparent" aria-current="page">Đề Xuất</a>
+                            </li>
+                            <li>
+                                <a href="#" class="navbar-dropdown-child block py-2 px-3 text-gray-200 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent">Thể
+                                    Loại</a>
+                            </li>
+                            <li>
+                                <button id="dropdownNavbarLink" data-dropdown-toggle="dropdownNavbar" class="flex items-center justify-between w-full py-2 px-3 text-gray-200 rounded md:hover:bg-transparent md:border-0 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent">Khác
+                                    <svg class="w-2.5 h-2.5 ms-2.5" aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m1 1 4 4 4-4" />
+                                    </svg>
+                                </button>
+                                <!-- Dropdown menu -->
+                                <div id="dropdownNavbar" class="dropdown-khac z-10 hidden font-normal divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 dark:divide-gray-600">
+                                    <ul class="py-2 text-sm text-gray-700 dark:text-gray-400" aria-labelledby="dropdownLargeButton">
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white">Hoạt
+                                                Hình 3D</a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white">Hoạt
+                                                Hình 2D</a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white">Phim
+                                                lẻ</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li>
+                                <form class="default-search" style="display: none;">
+                                    <label for="default-search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Tìm</label>
+                                    <div class="relative default-search-child">
+                                        <input type="search" list="suggestions" id="default-search" class="search-input block w-full p-4 py-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                            placeholder="TÌm Kiếm..." required />
+                                        <button type="submit" class="btn-search end-0 px-3"><i
+                                                class="bi bi-search"></i></button>
+                                    </div>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                    <form class="default-search" style="display: block;">
+                        <label for="default-search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Tìm</label>
+                        <div class="relative default-search-child">
+                            <input type="search" list="suggestions" id="default-search" class="search-input block w-full p-4 py-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                placeholder="Tìm Kiếm..." required />
+                            <button type="submit" class="btn-search end-0 px-3"><i class="bi bi-search"></i>
+                            </button>
+                            <div id="searchResults"></div>
+                        </div>
+                    </form>
+                    <div class="nav-child">
+                        <div class="nav-child-con flex items-center justify-center gap-14">
+
+                            <!-- thông báo -->
+                            <button id="dropdownNotificationButton" data-dropdown-toggle="dropdownNotification" class="relative btn-thong-bao inline-flex items-center text-lg font-medium text-center text-gray-200 hover:text-gray-300 focus:outline-none dark:hover:text-white dark:text-gray-400"
+                                type="button">
+                                <i class="bi bi-bell-fill"></i>
+                                <div
+                                    class="absolute block w-3 h-3 bg-red-500 border-2 border-white rounded-full -top-0.5 start-2.5 dark:border-gray-900">
+                                </div>
+                            </button>
+
+                            <div id="dropdownNotification" class="thong-bao-big z-20 hidden divide-y divide-gray-500 rounded-lg shadow dark:bg-gray-800 dark:divide-gray-700" aria-labelledby="dropdownNotificationButton">
+                                <div class="text-tb-title block px-4 py-2 font-medium text-center rounded-t-lg dark:bg-gray-800 dark:text-white">
+                                    Thông Báo
+                                </div>
+                                <div class="thong-bao-child divide-y divide-gray-500 dark:divide-gray-700">
+                                    <a href="#" class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <div class="flex-shrink-0">
+                                            <img class="avt-thong-bao rounded-full" src="/assets/images/avt.jpg" alt="Jese image">
+                                            <div class="icon-thong-bao absolute flex items-center justify-center dark:border-gray-800">
+                                                <i class="bi bi-chat-text-fill"></i>
+                                            </div>
+                                        </div>
+                                        <div class="w-full ps-3 text-mess-tb">
+                                            <div class="text-gray-500 text-sm mb-1.5 dark:text-gray-400 text-mess-tb-child1">
+                                                Tin nhắn mới từ <span class="font-semibold text-gray-900 dark:text-white">i IQY</span>: "Có tập mới từ phim bạn đang theo dõi!"</div>
+                                            <div class="text-tb-time dark:text-blue-500">1 giờ trước
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <div class="flex-shrink-0">
+                                            <img class="avt-thong-bao rounded-full" src="/assets/images/logo_web1.png" alt="Jese image">
+                                            <div class="icon-thong-bao absolute flex items-center justify-center dark:border-gray-800">
+                                                <i class="bi bi-chat-text-fill"></i>
+                                            </div>
+                                        </div>
+                                        <div class="w-full ps-3 text-mess-tb">
+                                            <div class="text-gray-500 text-sm mb-1.5 dark:text-gray-400 text-mess-tb-child1">
+                                                Tin nhắn mới từ <span class="font-semibold text-gray-900 dark:text-white">i IQY</span>: "Có tập mới từ phim bạn đang theo dõi!"</div>
+                                            <div class="text-tb-time dark:text-blue-500">1 giờ trước
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- end thông báo -->
+
+                            <div class="avt">
+                                <img id="avatarButton" type="button" data-dropdown-toggle="userDropdown" data-dropdown-placement="bottom-start" class="w-10 h-10 rounded-full cursor-pointer     border-white border-2" src="/assets/images/avt.jpg" alt="User dropdown">
+
+                                <!-- Dropdown menu -->
+                                <div id="userDropdown" class="dropdown-menu-user z-10 hidden divide-y divide-gray-600 rounded-lg shadow w-50 dark:bg-gray-700 dark:divide-gray-600">
+                                    <div class="px-4 py-3 text-sm text-gray-900 dark:text-white user-canhan">
+                                        <div>Lê Chí Bằng</div>
+                                        <div class="font-medium truncate">lebangcamau15@gmail.com</div>
+                                    </div>
+                                    <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="avatarButton">
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white"><i
+                                                    class="bi bi-person"></i>&nbsp;&nbsp;
+                                                Cá nhân</a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white"><i
+                                                    class="bi bi-clock-history"></i>&nbsp;&nbsp;
+                                                Lịch Sử Xem</a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white"><i
+                                                    class="bi bi-plus-circle"></i>&nbsp;&nbsp;
+                                                Danh Sách</a>
+                                        </li>
+                                    </ul>
+                                    <div class="py-1 dangxuat">
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"><i
+                                                class="bi bi-box-arrow-in-right"></i>&nbsp;&nbsp;
+                                            Đăng Xuất</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button data-collapse-toggle="navbar-dropdown" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+                        aria-controls="navbar-dropdown" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 17 14">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M1 1h15M1 7h15M1 13h15" />
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <div class="login-big">
+            <div class="login-child">
+                <div class="banner-login">
+                    <video muted autoplay loop>
+                        <source src="/assets/images/phim_yourname.mp4" type="">
+                    </video>
+                </div>
+                <div class="overlay"></div>
+                <div class="khung-big-login">
+                    <div class="text-login"><span>i IQY</span></div>
+                    <form class="max-w-sm mx-auto form-login">
+                        <div class="group-input-login">
+                            <input type="email" id="email" class="input-login text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white" placeholder="Nhập địa chỉ email" required />
+                        </div>
+                        <div class="group-input-login">
+                            <input type="password" id="password" class="input-login text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white" placeholder="Nhập Mật khẩu" required />
+                        </div>
+                        <div class="group-remember-forgot">
+                            <div class="flex items-center group-remember">
+                                <div class="flex items-center h-5">
+                                    <input id="remember" type="checkbox" value="" class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800"
+                                        required />
+                                </div>
+                                <label for="remember" class="remember-lable ms-2 font-medium text-gray-900 dark:text-gray-300">Ghi
+                                    nhớ</label>
+                            </div>
+                            <div class="group-forgot-login">
+                                <a href="#">
+                                    <span>Quên Mật Khẩu?</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="group-btn-login">
+                            <button type="submit" class="">Đăng Nhập</button>
+                        </div>
+                        <div class="khung-child-login">
+                            <div class="text-hoac-login"><i class="bi bi-dash-lg"></i> Hoặc <i class="bi bi-dash-lg"></i></div>
+                            <div class="group-dn-nentang">
+                                <a href="">
+                                    <div class="login-fb">
+                                        <i class="bi bi-facebook"></i>
+                                    </div>
+                                </a>
+                                <a href="">
+                                    <div class="login-gg">
+                                        <i class="bi bi-google"></i>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="dk-login">
+                            <span>Bạn chưa có tài khoản? <a href="">Đăng Ký</a></span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- link js tailwind -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/ui@0.6.0/dist/tailwind-ui.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.min.js" defer></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.10.2/umd/popper.min.js"></script>
+
+    <!-- end -->
+
+    <!-- bootstrap icon -->
+    <script src="/assets/bootstrap-icons/bootstrap-icons.json"></script>
+    <!-- end -->
+
+    <!-- script swiper -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <!-- end -->
+
+    <!-- script -->
+    <script src="/assets/js/main.js"></script>
+    <!-- end -->
+</body>
+
+</html>

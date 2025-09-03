@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overflow Auto</title>
+    <style>
+        .container {
+            width: 300px;
+            height: 200px;
+            border: 2px solid #000;
+            overflow: auto;
+            /* Cho phép cuộn nếu phần tử bên trong lớn hơn khung */
+            position: relative;
+        }
+        
+        .inner-element {
+            width: 600px;
+            /* Phần tử bên trong lớn hơn chiều rộng của khung */
+            height: 400px;
+            /* Phần tử bên trong lớn hơn chiều cao của khung */
+            background-color: lightblue;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="inner-element">
+            Nội dung bên trong quá lớn so với khung chứa, do đó bạn có thể cuộn để xem các phần bị ẩn.
+        </div>
+    </div>
+</body>
+
+</html>

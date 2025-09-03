@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ</title>
+
+    <!-- link css -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@^2.0/dist/tailwind.min.css" rel="stylesheet">
+
+    <link rel="shortcut icon" href="/assets/images/logo_web1.png" type="image/x-icon">
+    <!-- end -->
+
+    <!-- bootstrap icon -->
+    <link rel="stylesheet" href="/assets/bootstrap-icons/bootstrap-icons.css">
+    <!-- end -->
+
+    <!-- font chữ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <!-- end -->
+
+    <!-- script swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <!-- end -->
+
+    <link rel="stylesheet" href="/assets/css/main.css">
+
+</head>
+
+<body>
+    <div class="container">
+        <div class="wrapper relative">
+            <nav class="dark:bg-gray-900 dark:border-gray-700">
+                <div class="nav-child-small flex flex-wrap items-center justify-center mx-auto p-4 w-full absolute">
+                    <a href="#" class="flex items-center justify-start space-x-3 rtl:space-x-reverse">
+                        <img src="/assets/images/logo-icon.png" class="max-h-12" alt="Flowbite Logo" />
+                    </a>
+                    <div class="hidden w-full md:block md:w-auto navbar-dropdown" id="navbar-dropdown">
+                        <ul class="flex flex-col items-center font-medium p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-none md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-none dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
+                            <li>
+                                <a href="#" class="navbar-dropdown-child block w-full py-2 px-3 rounded md:bg-transparent md:text-gray-200 md:p-0 md:dark:text-blue-500 dark:bg-blue-600 md:dark:bg-transparent" aria-current="page">Đề Xuất</a>
+                            </li>
+                            <li>
+                                <a href="#" class="navbar-dropdown-child block py-2 px-3 text-gray-200 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent">Thể
+                                    Loại</a>
+                            </li>
+                            <li>
+                                <button id="dropdownNavbarLink" data-dropdown-toggle="dropdownNavbar" class="flex items-center justify-between w-full py-2 px-3 text-gray-200 rounded md:hover:bg-transparent md:border-0 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent">Khác
+                                    <svg class="w-2.5 h-2.5 ms-2.5" aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m1 1 4 4 4-4" />
+                                    </svg>
+                                </button>
+                                <!-- Dropdown menu -->
+                                <div id="dropdownNavbar" class="dropdown-khac z-10 hidden font-normal divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700 dark:divide-gray-600">
+                                    <ul class="py-2 text-sm text-gray-700 dark:text-gray-400" aria-labelledby="dropdownLargeButton">
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white">Hoạt
+                                                Hình 3D</a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white">Hoạt
+                                                Hình 2D</a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white">Phim
+                                                lẻ</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li>
+                                <form class="default-search" style="display: none;">
+                                    <label for="default-search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Tìm</label>
+                                    <div class="relative default-search-child">
+                                        <input type="search" list="suggestions" id="default-search" class="search-input block w-full p-4 py-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                            placeholder="TÌm Kiếm..." required />
+                                        <button type="submit" class="btn-search end-0 px-3"><i
+                                                class="bi bi-search"></i></button>
+                                    </div>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                    <form class="default-search" style="display: block;">
+                        <label for="default-search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Tìm</label>
+                        <div class="relative default-search-child">
+                            <input type="search" list="suggestions" id="default-search" class="search-input block w-full p-4 py-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                placeholder="Tìm Kiếm..." required />
+                            <button type="submit" class="btn-search end-0 px-3"><i class="bi bi-search"></i>
+                            </button>
+                            <div id="searchResults"></div>
+                        </div>
+                    </form>
+                    <div class="nav-child">
+                        <div class="nav-child-con flex items-center justify-center gap-14">
+
+                            <!-- thông báo -->
+                            <button id="dropdownNotificationButton" data-dropdown-toggle="dropdownNotification" class="relative btn-thong-bao inline-flex items-center font-medium text-center text-gray-200 hover:text-gray-300 focus:outline-none dark:hover:text-white dark:text-gray-400"
+                                type="button">
+                                <i class="bi bi-bell-fill"></i>
+                                <div
+                                    class="absolute block w-3 h-3 bg-red-500 border-2 border-white rounded-full -top-0.5 start-2.5 dark:border-gray-900">
+                                </div>
+                            </button>
+
+                            <div id="dropdownNotification" class="thong-bao-big z-20 hidden divide-y divide-gray-500 rounded-lg shadow dark:bg-gray-800 dark:divide-gray-700" aria-labelledby="dropdownNotificationButton">
+                                <div class="text-tb-title block px-4 py-2 font-medium text-center rounded-t-lg dark:bg-gray-800 dark:text-white">
+                                    Thông Báo
+                                </div>
+                                <div class="thong-bao-child divide-y divide-gray-500 dark:divide-gray-700">
+                                    <a href="#" class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <div class="flex-shrink-0">
+                                            <img class="avt-thong-bao rounded-full" src="/assets/images/avt.jpg" alt="Jese image">
+                                            <div class="icon-thong-bao absolute flex items-center justify-center dark:border-gray-800">
+                                                <i class="bi bi-chat-text-fill"></i>
+                                            </div>
+                                        </div>
+                                        <div class="w-full ps-3 text-mess-tb">
+                                            <div class="text-gray-500 text-sm mb-1.5 dark:text-gray-400 text-mess-tb-child1">
+                                                Tin nhắn mới từ <span class="font-semibold text-gray-900 dark:text-white">i IQY</span>: "Có tập mới từ phim bạn đang theo dõi!"</div>
+                                            <div class="text-tb-time dark:text-blue-500">1 giờ trước
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <div class="flex-shrink-0">
+                                            <img class="avt-thong-bao rounded-full" src="/assets/images/logo_web1.png" alt="Jese image">
+                                            <div class="icon-thong-bao absolute flex items-center justify-center dark:border-gray-800">
+                                                <i class="bi bi-chat-text-fill"></i>
+                                            </div>
+                                        </div>
+                                        <div class="w-full ps-3 text-mess-tb">
+                                            <div class="text-gray-500 text-sm mb-1.5 dark:text-gray-400 text-mess-tb-child1">
+                                                Tin nhắn mới từ <span class="font-semibold text-gray-900 dark:text-white">i IQY</span>: "Có tập mới từ phim bạn đang theo dõi!"</div>
+                                            <div class="text-tb-time dark:text-blue-500">1 giờ trước
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <!-- end thông báo -->
+
+                            <div class="avt">
+                                <!-- avt chưa đăng nhập -->
+                                <div class="btn-login-group">
+                                    <a href="/layout/login.html">
+                                        <i class="bi bi-person-circle icon-user-loginn"></i>
+                                    </a>
+                                    <div class="user-loginn-dropdown">
+                                        <ul class="">
+                                            <li>
+                                                <span href="#" class="block text-loginn">Đăng nhập để theo dõi các nội dung mới nhất !</span>
+
+                                                <a href="/layout/login.html" class="button-login">
+                                                    <button>Đăng nhập</button>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <!-- end avt chưa đăng nhập -->
+
+                                <!-- avt tài khoản đã đăng Nhập -->
+
+                                <!-- <img id="avatarButton" type="button" data-dropdown-toggle="userDropdown" data-dropdown-placement="bottom-start" class="w-10 h-10 rounded-full cursor-pointer border-white border-2" src="/assets/images/avt.jpg" alt="User dropdown"> -->
+
+                                <!-- Dropdown menu -->
+                                <div id="userDropdown" class="dropdown-menu-user z-10 hidden divide-y divide-gray-600 rounded-lg shadow w-50 dark:bg-gray-700 dark:divide-gray-600">
+                                    <div class="px-4 py-3 text-sm text-gray-900 dark:text-white user-canhan">
+                                        <div>Lê Chí Bằng</div>
+                                        <div class="font-medium truncate">lebangcamau15@gmail.com</div>
+                                    </div>
+                                    <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="avatarButton">
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white"><i
+                                                    class="bi bi-person"></i>&nbsp;&nbsp;
+                                                Cá nhân</a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white"><i
+                                                    class="bi bi-clock-history"></i>&nbsp;&nbsp;
+                                                Lịch Sử Xem</a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="block px-4 py-2 dark:hover:bg-gray-600 dark:hover:text-white"><i
+                                                    class="bi bi-plus-circle"></i>&nbsp;&nbsp;
+                                                Danh Sách</a>
+                                        </li>
+                                    </ul>
+                                    <div class="py-1 dangxuat">
+                                        <a href="#" class="block px-4 py-2 text-sm text-gray-700 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"><i
+                                                class="bi bi-box-arrow-in-right"></i>&nbsp;&nbsp;
+                                            Đăng Xuất</a>
+                                    </div>
+                                </div>
+
+                                <!-- end avt đã đăng nhập -->
+
+                            </div>
+                        </div>
+                    </div>
+                    <button data-collapse-toggle="navbar-dropdown" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+                        aria-controls="navbar-dropdown" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 17 14">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M1 1h15M1 7h15M1 13h15" />
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- slide movie -->
+        <div class="carousel">
+            <!-- list item -->
+            <div class="list">
+                <div class="item">
+                    <video id="myVideo" autoplay loop muted class="item-list-video">
+                        <source src="/assets/images/phim_yourname.mp4" type="video/mp4">
+                    </video>
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <div class="author uppercase">Movie</div>
+                        <div class="title">
+                            <img src="/assets/images/logo-yourname.png" alt>
+                        </div>
+                        <div class="topic">Tên Bạn Là Gì?</div>
+                        <div class="des">
+                            <p> Câu chuyện xoay quanh hai nhân vật chính là Mitsuha Miyamizu, một cô gái trẻ sống trong một ngôi làng núi nhỏ tên là Itomori, và Taki Tachibana, một chàng trai trẻ sống ở Tokyo. Mitsuha và Taki bắt đầu trao đổi cơ thể đột ngột
+                                mỗi khi họ ngủ. Ban đầu, họ hoang mang và không hiểu tại sao điều này lại xảy ra, nhưng dần dần họ bắt đầu tìm hiểu và tìm cách giao tiếp với nhau thông qua các ghi chú và tin nhắn. Câu chuyện phim không chỉ tập trung vào
+                                mối quan hệ giữa Mitsuha và Taki mà còn nói về tình yêu, mộng mơ và sự kỳ diệu của thời gian và không gian. Những cảnh quay tuyệt đẹp của bộ phim cùng với âm nhạc đầy cảm xúc đã tạo nên một trải nghiệm tuyệt vời cho khán
+                                giả.
+                            </p>
+                        </div>
+                        <div class="buttons">
+                            <button class="btn-danhsach"><i class="bi bi-plus"></i> Danh
+                                Sách</button>
+                            <button class="btn-xemngay"><i class="bi bi-play-fill"></i> Xem
+                                Ngay</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="item">
+                    <video id="myVideo" autoplay loop muted class="item-list-video">
+                        <source src="/assets/images/Teaser_Doremon_DoiBanThan.mp4" type="video/mp4">
+                    </video>
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <div class="author">Movie</div>
+                        <div class="title">
+                            <img src="/assets/images/logo-doraemon1.png" alt>
+                        </div>
+                        <div class="topic">Doraemon</div>
+                        <div class="des">
+                            <p>
+                                Doraemon được gửi từ tương lai để giúp đỡ Nobita, một cậu bé vụng về, không tự tin và thường xuyên gặp phải những tình huống khó khăn trong cuộc sống hàng ngày. Doraemon mang theo một túi đồ kỳ diệu chứa đầy các công cụ và thiết bị từ tương lai, như "Cây
+                                kèn lớn" để làm cho bất kỳ điều gì trở nên lớn hơn, "Máy trả lời câu hỏi" để giải đáp mọi thắc mắc hoặc "Cánh cửa đi qua thời gian" để điều chỉnh quá khứ hoặc tương lai.
+                            </p>
+                        </div>
+                        <div class="buttons">
+                            <button class="btn-danhsach"><i class="bi bi-plus"></i> Danh
+                                Sách</button>
+                            <button class="btn-xemngay"><i class="bi bi-play-fill"></i> Xem
+                                Ngay</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="item">
+                    <video id="myVideo" autoplay loop muted class="item-list-video">
+                        <source src="/assets/images/phim-khoachatcuanaosuzume.mp4" type="video/mp4">
+                    </video>
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <div class="author">Movie</div>
+                        <div class="title">
+                            <img src="/assets/images/logo-suzume.png" alt>
+                        </div>
+                        <div class="topic">Khóa Chặt Cửa Nào Suzume</div>
+                        <div class="des">
+                            <p>
+                                Suzume, cùng với nhóm bạn thân của mình, bao gồm một chú chim và một chú mèo thông minh, bắt đầu khám phá căn nhà bí ẩn này. Họ phải vượt qua các thử thách khó khăn, đối mặt với các bí mật và điều tra sự thật đằng sau lời nguyền của căn nhà.
+                            </p>
+                        </div>
+                        <div class="buttons">
+                            <button class="btn-danhsach"><i class="bi bi-plus"></i> Danh
+                                Sách</button>
+                            <button class="btn-xemngay"><i class="bi bi-play-fill"></i> Xem
+                                Ngay</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="item">
+                    <video id="myVideo" autoplay loop muted class="item-list-video">
+                        <source src="/assets/images/Teaser_HBO_WeatheringWithYou_DuaConCuaThoiTiet.mp4"
+                            type="video/mp4">
+                    </video>
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <div class="author">Movie</div>
+                        <div class="title">
+                            <img src="/assets/images/logo_weathering.png" alt>
+                        </div>
+                        <div class="topic">Đứa Con Của Thời Tiết</div>
+                        <div class="des">
+                            <p>
+                                Câu chuyện diễn ra trong bối cảnh Tokyo đang chìm trong mưa liên tục. Hodaka, bị lạc trong cuộc sống ở thủ đô lớn này, gặp và trở thành bạn với Hina, người có khả năng điều khiển thời tiết. Cả hai cùng nhau tạo ra một dịch vụ cho thuê "nắng" để giúp mọi
+                                người tạm thời thoát khỏi trời mưa và giải quyết các vấn đề của họ. Tuy nhiên, khi sức mạnh của Hina dần mất đi, Hodaka phải đương đầu với những quyết định khó khăn để bảo vệ người mình yêu thương và cả thế giới xung quanh.
+                                Phim mang lại một thông điệp về tình yêu, hy sinh và ý nghĩa của việc chấp nhận bản thân và khám phá sức mạnh bên trong mỗi con người. Đồng thời, nó cũng đưa ra những cảnh quay đẹp mắt về cảnh đẹp của Tokyo và nét đặc trưng
+                                trong nghệ thuật hoạt hình của Makoto Shinkai.
+                            </p>
+                        </div>
+                        <div class="buttons">
+                            <button class="btn-danhsach"><i class="bi bi-plus"></i> Danh
+                                Sách</button>
+                            <button class="btn-xemngay"><i class="bi bi-play-fill"></i> Xem
+                                Ngay</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- end list item -->
+
+            <div class="thumbnail">
+                <div class="item-thumbnail">
+                    <img src="/assets/images/phim-doraemon-bn1.jpg" alt>
+                    <div class="content-thumbnail">
+                        <div class="title-thumbnail">
+                            Name Slide
+                        </div>
+                        <div class="des-thumbnail">
+                            Description
+                        </div>
+                    </div>
+                </div>
+                <div class="item-thumbnail">
+                    <img src="/assets/images/phim-suzume-bn.jpg" alt>
+                    <div class="content-thumbnail">
+                        <div class="title-thumbnail">
+                            Name Slide
+                        </div>
+                        <div class="des-thumbnail">
+                            Description
+                        </div>
+                    </div>
+                </div>
+                <div class="item-thumbnail">
+                    <img src="/assets/images/phim-weathering-bn.jpg" alt>
+                    <div class="content-thumbnail">
+                        <div class="title-thumbnail">
+                            Name Slide
+                        </div>
+                        <div class="des-thumbnail">
+                            Description
+                        </div>
+                    </div>
+                </div>
+                <div class="item-thumbnail">
+                    <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                    <div class="content-thumbnail">
+                        <div class="title-thumbnail">
+                            Name Slide
+                        </div>
+                        <div class="des-thumbnail">
+                            Description
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="arrows">
+                <button id="prev"><i class="bi bi-chevron-left"></i></button>
+                <button id="next"><i class="bi bi-chevron-right"></i></button>
+            </div>
+            <div class="time"></div>
+            <div class="mangden-bottom"></div>
+        </div>
+        <!-- end slide movie -->
+
+        <!-- slider list movie -->
+        <div class="group-slider-list-movie text-white">
+            <div class="flex items-center mt-5">
+                <div class="title-anime font-bold ps-6 text-2xl">Anime</div>
+
+                <!--  -->
+
+                <div class="dark:border-gray-700 ps-6 tab-list-movie">
+                    <ul class="flex flex-wrap text-sm font-medium" id="default-styled-tab" data-tabs-toggle="#default-styled-tab-content" data-tabs-active-classes="data-tabs-active-classes" data-tabs-inactive-classes="data-tabs-inactive-classes dark:border-transparent dark:text-gray-400 dark:border-gray-700 dark:hover:text-gray-300"
+                        role="tablist">
+                        <li class="me-2" role="presentation">
+                            <button class="inline-block rounded-t-lg btn-thinhhanh" id="profile-styled-tab" data-tabs-target="#thinhhanh" type="button" role="tab" aria-controls="thinhhanh" aria-selected="false">Thịnh Hành</button>
+                        </li>
+                        <li class="me-2" role="presentation">
+                            <button class="inline-block rounded-t-lg dark:hover:text-gray-300" id="dashboard-styled-tab" data-tabs-target="#thai" type="button" role="tab" aria-controls="thai" aria-selected="false">T2</button>
+                        </li>
+                        <li class="me-2" role="presentation">
+                            <button class="inline-block rounded-t-lg dark:hover:text-gray-300" id="settings-styled-tab" data-tabs-target="#tba" type="button" role="tab" aria-controls="tba" aria-selected="false">T3</button>
+                        </li>
+                        <li role="presentation">
+                            <button class="inline-block rounded-t-lg dark:hover:text-gray-300" id="contacts-styled-tab" data-tabs-target="#ttu" type="button" role="tab" aria-controls="ttu" aria-selected="false">T4</button>
+                        </li>
+                        <li role="presentation">
+                            <button class="inline-block rounded-t-lg dark:hover:text-gray-300" id="contacts-styled-tab" data-tabs-target="#tnam" type="button" role="tab" aria-controls="tnam" aria-selected="false">T5</button>
+                        </li>
+                        <li role="presentation">
+                            <button class="inline-block rounded-t-lg dark:hover:text-gray-300" id="contacts-styled-tab" data-tabs-target="#tsau" type="button" role="tab" aria-controls="tsau" aria-selected="false">T6</button>
+                        </li>
+                        <li role="presentation">
+                            <button class="inline-block rounded-t-lg dark:hover:text-gray-300" id="contacts-styled-tab" data-tabs-target="#tbay" type="button" role="tab" aria-controls="tbay" aria-selected="false">T7</button>
+                        </li>
+                        <li role="presentation">
+                            <button class="inline-block rounded-t-lg dark:hover:text-gray-300" id="contacts-styled-tab" data-tabs-target="#cn" type="button" role="tab" aria-controls="cn" aria-selected="false">CN</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div id="default-styled-tab-content">
+                <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="thai" role="tabpanel" aria-labelledby="thai">
+                    <p class="text-sm text-gray-500 dark:text-gray-400">This is some placeholder content the <strong class="font-medium text-gray-800 dark:text-white">Dashboard
+                            tab's associated content</strong>. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling.
+                    </p>
+                </div>
+                <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="tba" role="tabpanel" aria-labelledby="tba">
+                    <p class="text-sm text-gray-500 dark:text-gray-400">This is some placeholder content the <strong class="font-medium text-gray-800 dark:text-white">Settings
+                            tab's associated content</strong>. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling.
+                    </p>
+                </div>
+                <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="ttu" role="tabpanel" aria-labelledby="ttu">
+                    <p class="text-sm text-gray-500 dark:text-gray-400">This is some placeholder content the <strong class="font-medium text-gray-800 dark:text-white">Contacts
+                            tab's associated content</strong>. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling.
+                    </p>
+                </div>
+                <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="tnam" role="tabpanel" aria-labelledby="tnam">
+                    <p class="text-sm text-gray-500 dark:text-gray-400">This is some placeholder content the <strong class="font-medium text-gray-800 dark:text-white">Contacts
+                            tab's associated content</strong>. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling.
+                    </p>
+                </div>
+                <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="tsau" role="tabpanel" aria-labelledby="tsau">
+                    <p class="text-sm text-gray-500 dark:text-gray-400">This is some placeholder content the <strong class="font-medium text-gray-800 dark:text-white">Contacts
+                            tab's associated content</strong>. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling.
+                    </p>
+                </div>
+                <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="tbay" role="tabpanel" aria-labelledby="tbay">
+                    <p class="text-sm text-gray-500 dark:text-gray-400">This is some placeholder content the <strong class="font-medium text-gray-800 dark:text-white">Contacts
+                            tab's associated content</strong>. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling.
+                    </p>
+                </div>
+                <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="cn" role="tabpanel" aria-labelledby="cn">
+                    <p class="text-sm text-gray-500 dark:text-gray-400">This is some placeholder content the <strong class="font-medium text-gray-800 dark:text-white">Contacts
+                            tab's associated content</strong>. Clicking another tab will toggle the visibility of this one for the next. The tab JavaScript swaps classes to control the content visibility and styling.
+                    </p>
+                </div>
+            </div>
+
+            <!--  -->
+            <section class="big-slider-list-movie hidden" id="thinhhanh" role="tabpanel" aria-labelledby="thinhhanh">
+                <div class="slider-list-movie swiper">
+                    <div class="swiper-wrapper">
+                        <div class="card-image-box card swiper-slide">
+                            <a href="#">
+                                <div class="image-box">
+                                    <img src="/assets/images/phim_yourname.jpg" alt>
+                                    <a href="#">
+                                        <div class="overlay-hover-play">
+                                            <div class="btn-play-slide">
+
+                                                <img src="/assets/images/play-icon.png" alt="">
+                                            </div>
+                                            <!-- <div class="buttons-slide">
+                                            <a href="#6">
+                                                <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                        Danh Sách</button>
+                                            </a>
+                                            <a href="#7">
+                                                <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                        Xem Ngay</button>
+                                            </a>
+                                        </div> -->
+                                        </div>
+                                    </a>
+                                </div>
+                            </a>
+                            <div class="profile-movie-list-detail">
+                                <a href="#1">
+                                    <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                                </a>
+                                <a href="#1">
+                                    <div class="name-job">
+                                        <span class="name-job-title">Your
+                                            Name</span>
+
+                                        <div class="name-job-description">
+                                            <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-image-box card swiper-slide">
+                            <a href="#">
+                                <div class="image-box">
+                                    <img src="/assets/images/phim-weathering-bn.jpg" alt>
+                                    <a href="#">
+                                        <div class="overlay-hover-play">
+                                            <div class="btn-play-slide">
+
+                                                <img src="/assets/images/play-icon.png" alt="">
+                                            </div>
+                                            <!-- <div class="buttons-slide">
+                                            <a href="#6">
+                                                <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                        Danh Sách</button>
+                                            </a>
+                                            <a href="#7">
+                                                <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                        Xem Ngay</button>
+                                            </a>
+                                        </div> -->
+                                        </div>
+                                    </a>
+                                </div>
+                            </a>
+                            <div class="profile-movie-list-detail">
+                                <a href="#1">
+                                    <img src="/assets/images/phim_weathering.jpg" alt>
+                                </a>
+                                <a href="#1">
+                                    <div class="name-job">
+                                        <h3 class="name-job-title">Đứa Con Của Thời Tiết</h3>
+                                        <div class="name-job-description">
+                                            <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-image-box card swiper-slide">
+                            <a href="#">
+                                <div class="image-box">
+                                    <img src="/assets/images/phim-suzume.jpg" alt>
+                                    <a href="#">
+                                        <div class="overlay-hover-play">
+                                            <div class="btn-play-slide">
+
+                                                <img src="/assets/images/play-icon.png" alt="">
+                                            </div>
+                                            <!-- <div class="buttons-slide">
+                                            <a href="#6">
+                                                <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                        Danh Sách</button>
+                                            </a>
+                                            <a href="#7">
+                                                <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                        Xem Ngay</button>
+                                            </a>
+                                        </div> -->
+                                        </div>
+                                    </a>
+                                </div>
+                            </a>
+                            <div class="profile-movie-list-detail">
+                                <a href="#1">
+                                    <img src="/assets/images/phim-suzume-bn.jpg" alt>
+                                </a>
+                                <a href="#1">
+                                    <div class="name-job">
+                                        <h3 class="name-job-title">Khóa Chặt Cửa Nào Suzume</h3>
+                                        <div class="name-job-description">
+                                            <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-image-box card swiper-slide">
+                            <a href="#">
+                                <div class="image-box">
+                                    <img src="/assets/images/phim_doraemon.jpg" alt>
+                                    <a href="#">
+                                        <div class="overlay-hover-play">
+                                            <div class="btn-play-slide">
+
+                                                <img src="/assets/images/play-icon.png" alt="">
+                                            </div>
+                                            <!-- <div class="buttons-slide">
+                                            <a href="#6">
+                                                <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                        Danh Sách</button>
+                                            </a>
+                                            <a href="#7">
+                                                <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                        Xem Ngay</button>
+                                            </a>
+                                        </div> -->
+                                        </div>
+                                    </a>
+                                </div>
+                            </a>
+                            <div class="profile-movie-list-detail">
+                                <a href="#1">
+                                    <img src="/assets/images/phim-doraemon-bn.jpg" alt>
+                                </a>
+                                <a href="#1">
+                                    <div class="name-job">
+                                        <h3 class="name-job-title">Doraemon Và Những Người Bạn</h3>
+                                        <div class="name-job-description">
+                                            <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-image-box card swiper-slide">
+                            <a href="#">
+                                <div class="image-box">
+                                    <img src="/assets/images/phim_corgi.jpg" alt>
+                                    <a href="#">
+                                        <div class="overlay-hover-play">
+                                            <div class="btn-play-slide">
+
+                                                <img src="/assets/images/play-icon.png" alt="">
+                                            </div>
+                                            <!-- <div class="buttons-slide">
+                                            <a href="#6">
+                                                <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                        Danh Sách</button>
+                                            </a>
+                                            <a href="#7">
+                                                <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                        Xem Ngay</button>
+                                            </a>
+                                        </div> -->
+                                        </div>
+                                    </a>
+                                </div>
+                            </a>
+                            <div class="profile-movie-list-detail">
+                                <a href="#1">
+                                    <img src="/assets/images/phim_corgi.jpg" alt>
+                                </a>
+                                <a href="#1">
+                                    <div class="name-job">
+                                        <h3 class="name-job-title">Corgi</h3>
+                                        <div class="name-job-description">
+                                            <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group-btn-next-prev">
+                        <div class="swiper-btn-prev"><i class="bi bi-chevron-compact-left text-white"></i></div>
+                        <div class="swiper-btn-next"><i class="bi bi-chevron-compact-right text-white"></i></div>
+                    </div>
+                    <!-- <div class="swiper-pagination"></div> -->
+                </div>
+            </section>
+        </div>
+
+        <!-- menu đề xuất -->
+        <section id="dexuat-menu">
+            <div class="menu-dexuat" id="menu-dexuat">
+                <div class="text-dexuat px-6">Đề Xuất Cho Bạn</div>
+                <div class="menu-dexuat-child">
+                    <div class="card-image-box card swiper-slide">
+                        <a href="#">
+                            <div class="image-box">
+                                <img src="/assets/images/phim_yourname.jpg" alt>
+                                <a href="#">
+                                    <div class="overlay-hover-play">
+                                        <div class="btn-play-slide">
+
+                                            <img src="/assets/images/play-icon.png" alt="">
+                                        </div>
+                                        <!-- <div class="buttons-slide">
+                                        <a href="#6">
+                                            <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                    Danh Sách</button>
+                                        </a>
+                                        <a href="#7">
+                                            <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                    Xem Ngay</button>
+                                        </a>
+                                    </div> -->
+                                    </div>
+                                </a>
+                            </div>
+                        </a>
+                        <div class="profile-movie-list-detail">
+                            <a href="#1">
+                                <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                            </a>
+                            <a href="#1">
+                                <div class="name-job">
+                                    <span class="name-job-title">Your
+                                            Name</span>
+
+                                    <div class="name-job-description">
+                                        <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-image-box card swiper-slide">
+                        <a href="#">
+                            <div class="image-box">
+                                <img src="/assets/images/phim_yourname.jpg" alt>
+                                <a href="#">
+                                    <div class="overlay-hover-play">
+                                        <div class="btn-play-slide">
+
+                                            <img src="/assets/images/play-icon.png" alt="">
+                                        </div>
+                                        <!-- <div class="buttons-slide">
+                                        <a href="#6">
+                                            <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                    Danh Sách</button>
+                                        </a>
+                                        <a href="#7">
+                                            <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                    Xem Ngay</button>
+                                        </a>
+                                    </div> -->
+                                    </div>
+                                </a>
+                            </div>
+                        </a>
+                        <div class="profile-movie-list-detail">
+                            <a href="#1">
+                                <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                            </a>
+                            <a href="#1">
+                                <div class="name-job">
+                                    <span class="name-job-title">Your
+                                            Name</span>
+
+                                    <div class="name-job-description">
+                                        <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-image-box card swiper-slide">
+                        <a href="#">
+                            <div class="image-box">
+                                <img src="/assets/images/phim_yourname.jpg" alt>
+                                <a href="#">
+                                    <div class="overlay-hover-play">
+                                        <div class="btn-play-slide">
+
+                                            <img src="/assets/images/play-icon.png" alt="">
+                                        </div>
+                                        <!-- <div class="buttons-slide">
+                                        <a href="#6">
+                                            <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                    Danh Sách</button>
+                                        </a>
+                                        <a href="#7">
+                                            <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                    Xem Ngay</button>
+                                        </a>
+                                    </div> -->
+                                    </div>
+                                </a>
+                            </div>
+                        </a>
+                        <div class="profile-movie-list-detail">
+                            <a href="#1">
+                                <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                            </a>
+                            <a href="#1">
+                                <div class="name-job">
+                                    <span class="name-job-title">Your
+                                            Name</span>
+
+                                    <div class="name-job-description">
+                                        <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-image-box card swiper-slide">
+                        <a href="#">
+                            <div class="image-box">
+                                <img src="/assets/images/phim_yourname.jpg" alt>
+                                <a href="#">
+                                    <div class="overlay-hover-play">
+                                        <div class="btn-play-slide">
+
+                                            <img src="/assets/images/play-icon.png" alt="">
+                                        </div>
+                                        <!-- <div class="buttons-slide">
+                                        <a href="#6">
+                                            <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                    Danh Sách</button>
+                                        </a>
+                                        <a href="#7">
+                                            <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                    Xem Ngay</button>
+                                        </a>
+                                    </div> -->
+                                    </div>
+                                </a>
+                            </div>
+                        </a>
+                        <div class="profile-movie-list-detail">
+                            <a href="#1">
+                                <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                            </a>
+                            <a href="#1">
+                                <div class="name-job">
+                                    <span class="name-job-title">Your
+                                            Name</span>
+
+                                    <div class="name-job-description">
+                                        <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-image-box card swiper-slide">
+                        <a href="#">
+                            <div class="image-box">
+                                <img src="/assets/images/phim_yourname.jpg" alt>
+                                <a href="#">
+                                    <div class="overlay-hover-play">
+                                        <div class="btn-play-slide">
+
+                                            <img src="/assets/images/play-icon.png" alt="">
+                                        </div>
+                                        <!-- <div class="buttons-slide">
+                                        <a href="#6">
+                                            <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                    Danh Sách</button>
+                                        </a>
+                                        <a href="#7">
+                                            <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                    Xem Ngay</button>
+                                        </a>
+                                    </div> -->
+                                    </div>
+                                </a>
+                            </div>
+                        </a>
+                        <div class="profile-movie-list-detail">
+                            <a href="#1">
+                                <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                            </a>
+                            <a href="#1">
+                                <div class="name-job">
+                                    <span class="name-job-title">Your
+                                            Name</span>
+
+                                    <div class="name-job-description">
+                                        <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-xemthem-dexuat">
+                    <button type="button">Xem Thêm</button>
+                    <div class="lds-ripple spinner">
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end menu đề xuất -->
+
+        <hr style="width: 50%; border: 1px solid rgb(34, 34, 34); transform: translateX(50%); position: relative; bottom: 50px;" class="hr-x-qc">
+
+        <!-- banner quảng cáo mid -->
+        <section>
+            <div class="banner-qc-mid">
+                <div class="banner-qc-child">
+                    <video muted class="video-banner-qc" id="myVideo-banner-qc">
+                            <source src="/assets/images/phim_yourname.mp4" type="video/mp4">
+                    </video>
+                    <div class="all-chucnang-video-qc">
+                        <button id="playPauseBtn" class="control-btn"><i class="bi bi-play-fill"></i></button>
+                        <button id="muteUnmuteBtn" class="control-btn">
+                            <i class="bi bi-volume-mute-fill"></i>
+                        </button>
+                    </div>
+                    <div class="detail-banner-qc">
+                        <img src="/assets/images/logo-yourname.png" alt="" class="img-logoname-qc">
+                        <div class="group-gt-qc">
+                            <img src="/assets/images/logo-icon.png" alt="" class="img-iconlogo-qc">
+                            <span>2016</span> <span class="gach-dung">|</span> <span>Nhật Bản</span> <span class="gach-dung">|</span> <span>Tập Dài</span>
+                        </div>
+                        <span>
+                                Câu chuyện xoay quanh nhân vật Mitsuha và Taki bắt đầu trao đổi thân xác mà không hề
+                                biết về sự đổi đầu này. Họ cùng
+                                trải qua cuộc sống hàng ngày của nhau, gặp gỡ và tìm hiểu về môi trường và cuộc sống của
+                                đối phương. Nhưng khi họ bắt đầu phát hiện ra bí mật của sự đổi đầu này, họ phải tìm
+                                cách giải quyết vấn đề này và ngăn chặn một thảm họa lớn đang đe dọa cả hai.
+                            </span>
+                        <div class="buttons-slide">
+                            <a href="#6">
+                                <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                        Danh Sách
+                                    </button>
+                            </a>
+                            <a href="#7">
+                                <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                        Xem Ngay
+                                    </button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end banner quảng cáo mid -->
+
+        <!-- menu thịnh hành -->
+        <section id="thinhhanh-menu">
+            <div class="menu-thinhhanh" id="menu-thinhhanh">
+                <div class="text-thinhhanh px-6">Thịnh Hành</div>
+                <div class="menu-thinhhanh-child">
+                    <div class="card-image-box card swiper-slide">
+                        <a href="#">
+                            <div class="image-box">
+                                <img src="/assets/images/phim_yourname.jpg" alt>
+                                <a href="#">
+                                    <div class="overlay-hover-play">
+                                        <div class="btn-play-slide">
+
+                                            <img src="/assets/images/play-icon.png" alt="">
+                                        </div>
+                                        <!-- <div class="buttons-slide">
+                                        <a href="#6">
+                                            <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                    Danh Sách</button>
+                                        </a>
+                                        <a href="#7">
+                                            <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                    Xem Ngay</button>
+                                        </a>
+                                    </div> -->
+                                    </div>
+                                </a>
+                            </div>
+                        </a>
+                        <div class="profile-movie-list-detail">
+                            <a href="#1">
+                                <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                            </a>
+                            <a href="#1">
+                                <div class="name-job">
+                                    <span class="name-job-title">Your
+                                            Name</span>
+
+                                    <div class="name-job-description">
+                                        <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-image-box card swiper-slide">
+                        <a href="#">
+                            <div class="image-box">
+                                <img src="/assets/images/phim_yourname.jpg" alt>
+                                <a href="#">
+                                    <div class="overlay-hover-play">
+                                        <div class="btn-play-slide">
+
+                                            <img src="/assets/images/play-icon.png" alt="">
+                                        </div>
+                                        <!-- <div class="buttons-slide">
+                                        <a href="#6">
+                                            <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                    Danh Sách</button>
+                                        </a>
+                                        <a href="#7">
+                                            <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                    Xem Ngay</button>
+                                        </a>
+                                    </div> -->
+                                    </div>
+                                </a>
+                            </div>
+                        </a>
+                        <div class="profile-movie-list-detail">
+                            <a href="#1">
+                                <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                            </a>
+                            <a href="#1">
+                                <div class="name-job">
+                                    <span class="name-job-title">Your
+                                            Name</span>
+
+                                    <div class="name-job-description">
+                                        <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-image-box card swiper-slide">
+                        <a href="#">
+                            <div class="image-box">
+                                <img src="/assets/images/phim_yourname.jpg" alt>
+                                <a href="#">
+                                    <div class="overlay-hover-play">
+                                        <div class="btn-play-slide">
+
+                                            <img src="/assets/images/play-icon.png" alt="">
+                                        </div>
+                                        <!-- <div class="buttons-slide">
+                                        <a href="#6">
+                                            <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                    Danh Sách</button>
+                                        </a>
+                                        <a href="#7">
+                                            <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                    Xem Ngay</button>
+                                        </a>
+                                    </div> -->
+                                    </div>
+                                </a>
+                            </div>
+                        </a>
+                        <div class="profile-movie-list-detail">
+                            <a href="#1">
+                                <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                            </a>
+                            <a href="#1">
+                                <div class="name-job">
+                                    <span class="name-job-title">Your
+                                            Name</span>
+
+                                    <div class="name-job-description">
+                                        <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-image-box card swiper-slide">
+                        <a href="#">
+                            <div class="image-box">
+                                <img src="/assets/images/phim_yourname.jpg" alt>
+                                <a href="#">
+                                    <div class="overlay-hover-play">
+                                        <div class="btn-play-slide">
+
+                                            <img src="/assets/images/play-icon.png" alt="">
+                                        </div>
+                                        <!-- <div class="buttons-slide">
+                                        <a href="#6">
+                                            <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                    Danh Sách</button>
+                                        </a>
+                                        <a href="#7">
+                                            <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                    Xem Ngay</button>
+                                        </a>
+                                    </div> -->
+                                    </div>
+                                </a>
+                            </div>
+                        </a>
+                        <div class="profile-movie-list-detail">
+                            <a href="#1">
+                                <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                            </a>
+                            <a href="#1">
+                                <div class="name-job">
+                                    <span class="name-job-title">Your
+                                            Name</span>
+
+                                    <div class="name-job-description">
+                                        <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-image-box card swiper-slide">
+                        <a href="#">
+                            <div class="image-box">
+                                <img src="/assets/images/phim_yourname.jpg" alt>
+                                <a href="#">
+                                    <div class="overlay-hover-play">
+                                        <div class="btn-play-slide">
+
+                                            <img src="/assets/images/play-icon.png" alt="">
+                                        </div>
+                                        <!-- <div class="buttons-slide">
+                                        <a href="#6">
+                                            <button class="btn-danhsach-slide"><i class="bi bi-plus"></i>
+                                                    Danh Sách</button>
+                                        </a>
+                                        <a href="#7">
+                                            <button class="btn-xemngay-slide"><i class="bi bi-play-fill"></i>
+                                                    Xem Ngay</button>
+                                        </a>
+                                    </div> -->
+                                    </div>
+                                </a>
+                            </div>
+                        </a>
+                        <div class="profile-movie-list-detail">
+                            <a href="#1">
+                                <img src="/assets/images/phim-yourname-bn.jpg" alt>
+                            </a>
+                            <a href="#1">
+                                <div class="name-job">
+                                    <span class="name-job-title">Your
+                                            Name</span>
+
+                                    <div class="name-job-description">
+                                        <p>298.4M Lượt xem · Truyện tranh chuyển thể</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-xemthem-thinhhanh">
+                    <button type="button">Xem Thêm</button>
+                    <div class="lds-ripple spinnerr">
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end menu thịnh hành -->
+
+        <hr class style="background-color: rgb(44, 44, 44); height: 1px; border: none;">
+
+        <!-- footer -->
+        <footer class="dark:bg-gray-900 footer pt-10">
+            <div class="mx-auto footer-child">
+                <div class="iqy-tooltip">
+                    <div class="text-footer">
+                        <span>Trải nghiệm tốt nhất chỉ có trên <span style="color: rgb(59, 104, 254);">
+                                    iIQY</span></span>
+                    </div>
+
+                    <div class="transition-opacity duration-500 delay-300">
+                        <div data-tooltip-target="tooltip-bottom" data-tooltip-placement="bottom" class="cursor-pointer qr"><i class="bi bi-qr-code"></i> Điện Thoại
+                        </div>
+
+                        <div id="tooltip-bottom" role="tooltip" class="tooltip-bottom absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg shadow-sm opacity-0 tooltip dark:bg-gray-700">
+                            <div class="p-2 text-center">
+                                <p> Quét QR để truy cập trên <br> điện thoại dể hơn!</p>
+                            </div>
+                            <img src="/assets/images/QR-iIQY.png" alt>
+                            <div class="tooltip-arrow" data-popper-arrow></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-footer grid grid-cols-2 px-4 py-6 lg:py-8 md:grid-cols-4">
+                    <div class="menu-footer-child">
+                        <div class="mb-5 text-menu-footer font-semibold uppercase dark:text-white">Giới Thiệu Về Chúng Tôi</div>
+                        <ul class="dark:text-gray-400 text-menu-footer-child">
+                            <li class>
+                                <a href="#" class>Thông tin công ty</a>
+                            </li>
+                            <li class>
+                                <a href="#" class>Giới thiệu về dịch vụ
+                                        sản phẩm</a>
+                            </li>
+                            <li class>
+                                <a href="#" class>Cách xem</a>
+                            </li>
+                            <li class>
+                                <a href="#" class>Quan hệ nhà đầu tư</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="menu-footer-child">
+                        <div class="mb-5 text-menu-footer font-semibold uppercase dark:text-white">Hợp Tác
+                        </div>
+                        <ul class="dark:text-gray-400 text-menu-footer-child">
+                            <li class>
+                                <a href="#" class>Đăng quản cáo</a>
+                            </li>
+                            <li class>
+                                <a href="#" class>Quan hệ kinh doanh</a>
+                            </li>
+                            <li class>
+                                <a href="#" class>Hợp tác cài đặt
+                                        trước</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="menu-footer-child">
+                        <div class="mb-5 text-menu-footer font-semibold uppercase dark:text-white">Hỗ Trợ Và Giúp Đỡ
+                        </div>
+                        <ul class="dark:text-gray-400 text-menu-footer-child">
+                            <li class>
+                                <a href="#" class>Phản ánh ý kiến</a>
+                            </li>
+                            <li class>
+                                <a href="#" class>Trung tâm phản hồi bảo
+                                        mật</a>
+                            </li>
+                            <li class>
+                                <a href="#" class>Câu hỏi thường gặp</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="menu-footer-child">
+                        <div class="mb-5 text-menu-footer font-semibold uppercase dark:text-white">Điều Khoản Dịch Vụ
+                        </div>
+                        <ul class="dark:text-gray-400 text-menu-footer-child">
+                            <li class>
+                                <a href="#" class>Điều khoản quyền riêng
+                                        tư</a>
+                            </li>
+                            <li class>
+                                <a href="#" class>Điều khoản sử dụng</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="px-4 py-6 dark:bg-gray-700 md:flex md:items-center md:justify-between footer-header-ft">
+                    <span class="text-sm text-gray-500 dark:text-gray-300 text-start pe-10">
+                            Chúng tôi sử dụng Cookies để cải thiện trải
+                            nghiệm sử dụng của bạn. Nếu bạn tiếp tục sử dụng
+                            trang web của chúng tôi, có nghĩa là bạn đồng ý
+                            chúng tôi sử dụng Cookies. Đọc <a href="#" class="hover:text-blue-500">Chính sách quyền
+                                riêng tư iIQY</a>
+                        </span>
+                    <div class="flex mt-4 sm:justify-center md:mt-0 space-x-5 rtl:space-x-reverse footer-header-ft-child">
+                        <a href="#" class="text-gray-400 dark:hover:text-white">
+                            <i class="bi bi-facebook"></i>
+                            <span class="sr-only">Facebook page</span>
+                        </a>
+                        <a href="#" class="text-gray-400 dark:hover:text-white">
+                            <i class="bi bi-instagram"></i>
+                            <span class="sr-only">Instagram</span>
+                        </a>
+                        <a href="#" class="text-gray-400 dark:hover:text-white">
+                            <i class="bi bi-twitter"></i>
+                            <span class="sr-only">Twitter page</span>
+                        </a>
+                        <a href="#" class="text-gray-400 dark:hover:text-white">
+                            <i class="bi bi-github"></i>
+                            <span class="sr-only">GitHub account</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- end footer -->
+        <!-- end slider list movie -->
+    </div>
+
+    <!-- link js tailwind -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/ui@0.6.0/dist/tailwind-ui.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@2.8.2/dist/alpine.min.js" defer></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.10.2/umd/popper.min.js"></script>
+
+    <!-- end -->
+
+    <!-- bootstrap icon -->
+    <script src="/assets/bootstrap-icons/bootstrap-icons.json"></script>
+    <!-- end -->
+
+    <!-- script swiper -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <!-- end -->
+
+    <!-- script -->
+    <script src="/assets/js/main.js"></script>
+    <!-- end -->
+</body>
+
+</html>
